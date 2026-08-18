@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h1>Expense Tracker</h1>
+
+    <div>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/expenses}">View Expenses</a>
+        <a th:href="@{/expenses/add}">Add Expense</a>
+        <a th:href="@{/budget}">Set Budget</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+<!-- Dashboard Cards -->
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Expenses</h3>
+        <p th:text="${totalExpenses}">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Spending</h3>
+        <p>
+            ₹ <span th:text="${totalSpending}">0</span>
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Monthly Budget</h3>
+        <p>
+            ₹ <span th:text="${budgetAmount}">0</span>
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Remaining Budget</h3>
+        <p th:class="${remainingBudget < 0} ? 'negative-budget' : 'positive-budget'">
+            ₹ <span th:text="${remainingBudget}">0</span>
+        </p>
+    </div>
+
+</div>
+
+<!-- Overspending Alert -->
+<div th:if="${overspending}" class="alert">
+    <h3>⚠ Overspending Alert!</h3>
+    <p>Your total spending has exceeded your budget limit.</p>
+</div>
+
+<!-- Category-wise Spending -->
+<h2>Category-wise Spending</h2>
+
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Amount</th>
+    </tr>
+
+    <tr th:each="entry : ${categoryWiseSpending}">
+        <td th:text="${entry.key}">Category</td>
+        <td th:text="${entry.value}">0</td>
+    </tr>
+</table>
+
+<!-- Monthly Spending -->
+<h2>Monthly Spending</h2>
+
+<table>
+    <tr>
+        <th>Month</th>
+        <th>Amount</th>
+    </tr>
+
+    <tr th:each="entry : ${monthlySpending}">
+        <td th:text="${entry.key}">Month</td>
+        <td th:text="${entry.value}">0</td>
+    </tr>
+</table>
+
+<!-- Yearly Spending -->
+<h2>Yearly Spending</h2>
+
+<table>
+    <tr>
+        <th>Year</th>
+        <th>Amount</th>
+    </tr>
+
+    <tr th:each="entry : ${yearlySpending}">
+        <td th:text="${entry.key}">Year</td>
+        <td th:text="${entry.value}">0</td>
+    </tr>
+</table>
+
+<!-- Category Chart -->
+<h2>Category-wise Expense Chart</h2>
+
+<div style="width: 80%; max-width: 800px; margin: 30px auto;">
+    <canvas id="categoryChart"></canvas>
+</div>
+
+<!-- Monthly Chart -->
+<h2>Monthly Expense Chart</h2>
+
+<div style="width: 80%; max-width: 800px; margin: 30px auto;">
+    <canvas id="monthlyChart"></canvas>
+</div>
+
+<!-- Yearly Chart -->
+<h2>Yearly Expense Chart</h2>
+
+<div style="width: 80%; max-width: 800px; margin: 30px auto;">
+    <canvas id="yearlyChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+    const categoryData = /*[[${categoryWiseSpending}]]*/ {};
+
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(categoryData),
+            datasets: [{
+                label: 'Category-wise Spending',
+                data: Object.values(categoryData)
+            }]
+        }
+    });
+</script>
+
+<script th:inline="javascript">
+    const monthlyData = /*[[${monthlySpending}]]*/ {};
+
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'line',
+        data: {
+            labels: Object.keys(monthlyData),
+            datasets: [{
+                label: 'Monthly Spending',
+                data: Object.values(monthlyData)
+            }]
+        }
+    });
+</script>
+
+<script th:inline="javascript">
+    const yearlyData = /*[[${yearlySpending}]]*/ {};
+
+    new Chart(document.getElementById('yearlyChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(yearlyData),
+            datasets: [{
+                label: 'Yearly Spending',
+                data: Object.values(yearlyData)
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

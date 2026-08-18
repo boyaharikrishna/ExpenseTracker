@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>All Expenses</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <h1>Expense Tracker</h1>
+
+  <div>
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/expenses/add}">Add Expense</a>
+    <a th:href="@{/budget}">Set Budget</a>
+    <a th:href="@{/logout}">Logout</a>
+  </div>
+</nav>
+
+<h2>All Expenses</h2>
+
+<!-- Search and Filter -->
+<form th:action="@{/expenses}" method="get">
+
+  <label>Search</label>
+  <input type="text"
+         name="search"
+         placeholder="Search by title">
+
+  <label>Category</label>
+  <select name="category">
+    <option value="">All Categories</option>
+
+    <!-- Dynamic Categories -->
+    <option th:each="category : ${categories}"
+            th:value="${category}"
+            th:text="${category}">
+    </option>
+  </select>
+
+  <label>From Date</label>
+  <input type="date" name="startDate">
+
+  <label>To Date</label>
+  <input type="date" name="endDate">
+
+  <button type="submit">Filter</button>
+
+  <a th:href="@{/expenses}">
+    <button type="button">Clear</button>
+  </a>
+
+</form>
+
+
+<!-- All Downloads -->
+<div style="text-align: center; margin: 20px;">
+
+  <a th:href="@{/expenses/download}">
+    <button type="button">Download CSV</button>
+  </a>
+
+  <a th:href="@{/expenses/download-excel}">
+    <button type="button">Download Excel</button>
+  </a>
+
+  <a th:href="@{/expenses/download-pdf}">
+    <button type="button">Download All PDF</button>
+  </a>
+
+</div>
+
+
+<!-- Category PDF Download -->
+<h2>Download Category PDF</h2>
+
+<form th:action="@{/expenses/download-category-pdf}" method="get">
+
+  <label>Select Category</label>
+
+  <select name="category" required>
+
+    <option value="">Select Category</option>
+
+    <!-- Dynamic Categories -->
+    <option th:each="category : ${categories}"
+            th:value="${category}"
+            th:text="${category}">
+    </option>
+
+  </select>
+
+  <button type="submit">
+    Download Category PDF
+  </button>
+
+</form>
+
+
+<!-- Expenses Table -->
+<table>
+
+  <tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Amount</th>
+    <th>Category</th>
+    <th>Date</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr th:each="expense : ${expenses}">
+
+    <td th:text="${expense.id}"></td>
+    <td th:text="${expense.title}"></td>
+    <td th:text="${expense.amount}"></td>
+    <td th:text="${expense.category}"></td>
+    <td th:text="${expense.date}"></td>
+
+    <td>
+
+      <a th:href="@{/expenses/details/{id}(id=${expense.id})}">
+        View
+      </a>
+
+      |
+
+      <a th:href="@{/expenses/edit/{id}(id=${expense.id})}">
+        Edit
+      </a>
+
+      |
+
+      <a th:href="@{/expenses/delete/{id}(id=${expense.id})}"
+         class="delete-btn"
+         onclick="return confirm('Are you sure you want to delete this expense?');">
+        Delete
+      </a>
+
+    </td>
+
+  </tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Add Expense</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <h1>Expense Tracker</h1>
+
+  <div>
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/expenses}">View Expenses</a>
+    <a th:href="@{/logout}">Logout</a>
+  </div>
+</nav>
+
+<h2>Add New Expense</h2>
+
+<form th:action="@{/expenses/save}" th:object="${expense}" method="post">
+
+  <label>Title</label>
+  <input type="text" th:field="*{title}" required>
+
+  <label>Amount</label>
+  <input type="number" step="0.01" th:field="*{amount}" required>
+
+  <label>Category</label>
+
+  <select th:field="*{category}"
+          id="category"
+          required
+          onchange="showCustomCategory()">
+
+    <option value="">Select Category</option>
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Bills">Bills</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Other">Other</option>
+
+  </select>
+
+  <!-- కనిపించని Custom Category Box -->
+  <div id="customCategoryDiv" style="display: none;">
+
+    <label>Enter New Category</label>
+
+    <input type="text"
+           id="customCategory"
+           name="customCategory"
+           placeholder="Example: Medical, Education">
+
+  </div>
+
+  <label>Date</label>
+  <input type="date" th:field="*{date}" required>
+
+  <button type="submit">Save</button>
+
+  <a th:href="@{/expenses}">Cancel</a>
+
+</form>
+
+<script>
+
+  function showCustomCategory() {
+
+      const category =
+          document.getElementById("category").value;
+
+      const customDiv =
+          document.getElementById("customCategoryDiv");
+
+      const customInput =
+          document.getElementById("customCategory");
+
+      if (category === "Other") {
+
+          customDiv.style.display = "block";
+          customInput.required = true;
+
+      } else {
+
+          customDiv.style.display = "none";
+          customInput.required = false;
+          customInput.value = "";
+
+      }
+  }
+
+</script>
+
+</body>
+</html>

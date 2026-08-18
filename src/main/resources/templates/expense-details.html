@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <h1>Expense Tracker</h1>
+    <div><a th:href="@{/}">Dashboard</a> <a th:href="@{/expenses}">View Expenses</a></div>
+</nav>
+
+<div class="card">
+    <h2 th:text="${expense.title}"></h2>
+    <p><strong>Amount:</strong> <span th:text="${expense.amount}"></span></p>
+    <p><strong>Category:</strong> <span th:text="${expense.category}"></span></p>
+    <p><strong>Date:</strong> <span th:text="${expense.date}"></span></p>
+    <a th:href="@{/expenses/edit/{id}(id=${expense.id})}">Edit</a>
+    <a th:href="@{/expenses}">Back</a>
+</div>
+</body>
+</html>

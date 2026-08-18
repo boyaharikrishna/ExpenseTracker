@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Expense Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h1>Expense Tracker</h1>
+
+    <div>
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/register}">Register</a>
+    </div>
+</nav>
+
+<h2>Login</h2>
+
+<form th:action="@{/login}" method="post">
+
+    <label>Username</label>
+    <input type="text"
+           name="username"
+           placeholder="Enter username"
+           required>
+
+    <label>Password</label>
+    <input type="password"
+           name="password"
+           placeholder="Enter password"
+           required>
+
+    <p th:if="${error}"
+       style="color: red; margin-top: 15px;"
+       th:text="${error}">
+    </p>
+
+    <button type="submit">Login</button>
+
+    <p style="margin-top: 15px;">
+        Don't have an account?
+        <a th:href="@{/register}">Register here</a>
+    </p>
+
+</form>
+
+</body>
+</html>
